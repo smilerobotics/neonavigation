@@ -524,6 +524,10 @@ protected:
     auto cloud_accum = std::make_shared<pcl::PointCloud<pcl::PointXYZ>>();
     for (const auto& point : cloud_accum_)
     {
+      if (point.width * point.height == 0)
+      {
+        continue;
+      }
       pcl::PointCloud<pcl::PointXYZ> pc;
       pcl::fromROSMsg(point, pc);
       *cloud_accum += pc;
